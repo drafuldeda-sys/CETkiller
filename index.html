@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>四六级斩 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="brand-rail" aria-label="产品信息">
+        <div class="brand-mark">CET</div>
+        <div>
+          <p class="eyebrow">AI English Toolkit</p>
+          <h1>四六级斩</h1>
+          <p class="brand-copy">词汇、听力、阅读、写作、翻译，集中在一个移动端备考工具箱里。</p>
+        </div>
+        <div class="rail-card">
+          <span>当前模式</span>
+          <strong>用户自带 API Key</strong>
+          <p>平台提供学习流程和服务订阅，不承担模型调用费用。</p>
+        </div>
+      </aside>
+
+      <main class="phone-frame" aria-live="polite">
+        <section id="screen-home" class="screen is-active">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">今日练习</p>
+              <h2>选择模块</h2>
+            </div>
+            <button class="icon-button" id="open-profile" aria-label="打开我的页面" title="我的">我</button>
+          </header>
+
+          <section class="exam-switch" aria-label="考试类型">
+            <button class="segmented is-active" data-exam="cet4">四级</button>
+            <button class="segmented" data-exam="cet6">六级</button>
+          </section>
+
+          <section class="service-strip">
+            <div>
+              <span id="trial-label">试用中</span>
+              <strong id="service-status">剩余 7 天</strong>
+            </div>
+            <button class="text-button" id="open-subscribe">订阅</button>
+          </section>
+
+          <section class="setup-board">
+            <button class="setup-item" id="setup-api">
+              <span>API Key</span>
+              <strong id="home-api-status">未配置</strong>
+            </button>
+            <button class="setup-item" id="setup-history">
+              <span>学习记录</span>
+              <strong id="home-study-status">0 项</strong>
+            </button>
+          </section>
+
+          <section class="module-grid" aria-label="核心模块">
+            <button class="module-card" data-module="vocabulary">
+              <span class="module-icon">Aa</span>
+              <strong>词汇</strong>
+              <small>单词卡片、生词本</small>
+            </button>
+            <button class="module-card" data-module="listening">
+              <span class="module-icon">♪</span>
+              <strong>听力</strong>
+              <small>选择题、逐句精听</small>
+            </button>
+            <button class="module-card" data-module="reading">
+              <span class="module-icon">¶</span>
+              <strong>阅读</strong>
+              <small>真题与 AI 生成题</small>
+            </button>
+            <button class="module-card" data-module="writing">
+              <span class="module-icon">✎</span>
+              <strong>写作</strong>
+              <small>作文批改、高分改写</small>
+            </button>
+            <button class="module-card" data-module="translation">
+              <span class="module-icon">中</span>
+              <strong>翻译</strong>
+              <small>中译英、表达升级</small>
+            </button>
+          </section>
+
+          <section class="assistant-entry">
+            <div>
+              <p class="eyebrow">AI 助教</p>
+              <strong>带着题目上下文提问</strong>
+            </div>
+            <button class="primary-button" data-module="assistant">问 AI</button>
+          </section>
+        </section>
+
+        <section id="screen-module" class="screen">
+          <header class="topbar">
+            <button class="icon-button" id="back-home" aria-label="返回首页" title="返回">‹</button>
+            <div>
+              <p class="eyebrow" id="module-kicker">模块</p>
+              <h2 id="module-title">词汇</h2>
+            </div>
+            <button class="icon-button" id="ask-ai" aria-label="问 AI" title="问 AI">AI</button>
+          </header>
+
+          <div id="module-content"></div>
+        </section>
+
+        <section id="screen-profile" class="screen">
+          <header class="topbar">
+            <button class="icon-button" id="profile-back" aria-label="返回首页" title="返回">‹</button>
+            <div>
+              <p class="eyebrow">账户</p>
+              <h2>我的</h2>
+            </div>
+          </header>
+
+          <section class="profile-card">
+            <div class="avatar">斩</div>
+            <div>
+              <strong>游客 / 待登录</strong>
+              <p>手机号验证码、微信登录将在正式版接入。</p>
+            </div>
+          </section>
+
+          <section class="settings-list">
+            <button class="settings-row" id="setting-exam">
+              <span>考试类型</span>
+              <strong id="profile-exam">四级</strong>
+            </button>
+            <button class="settings-row" id="setting-api">
+              <span>API Key</span>
+              <strong id="api-status">未配置</strong>
+            </button>
+            <button class="settings-row" id="setting-member">
+              <span>会员状态</span>
+              <strong id="member-status">试用中</strong>
+            </button>
+            <button class="settings-row" id="setting-trial">
+              <span>试用到期</span>
+              <strong id="trial-end">7 天后</strong>
+            </button>
+            <button class="settings-row">
+              <span>学习记录</span>
+              <strong id="study-count">0 项</strong>
+            </button>
+            <button class="settings-row">
+              <span>生词本</span>
+              <strong id="favorite-count">0 个</strong>
+            </button>
+            <button class="settings-row" id="setting-history">
+              <span>最近记录</span>
+              <strong id="latest-record">暂无</strong>
+            </button>
+            <button class="settings-row">
+              <span>设置</span>
+              <strong>基础配置</strong>
+            </button>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="modal">
+      <form method="dialog" class="modal-card">
+        <button class="icon-button modal-close" value="cancel" aria-label="关闭">×</button>
+        <div id="modal-body"></div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
